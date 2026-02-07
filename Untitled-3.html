@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Rose Day ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 400px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(12px);
+      border-radius: 25px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .rose {
+      font-size: 70px;
+      animation: float 2.5s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    h1 {
+      margin: 10px 0;
+      color: #b0003a;
+    }
+
+    img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #ff2e63;
+      margin: 15px 0;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    p {
+      font-size: 17px;
+      line-height: 1.6;
+      color: #3a0a1f;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 30px;
+      background: #ff2e63;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #e6004c;
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none;
+      margin-top: 20px;
+      font-size: 18px;
+      color: #5a0025;
+      font-weight: 500;
+    }
+
+    .hearts span {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: rise 6s linear infinite;
+    }
+
+    @keyframes rise {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-120vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <audio id="music" src="c:\Users\Aman\Downloads\Main Tumhara Dil Bechara 320 Kbps.mp3"></audio>
+
+  <div class="card">
+    <div class="rose">🌹</div>
+    <h1>Happy Rose Day</h1>
+
+    <img src="h:\Aditi\Snapchat-1852199857.jpg" alt="My Favorite Person">
+
+    <p>
+      i love you bubu very much🫂…<br>
+      i know i gave you too many heart breaks,<br>
+      but i really want to give you all of my love❤️
+    </p>
+
+    <button onclick="reveal()">Tap for Surprise</button>
+
+    <div class="hidden" id="msg">
+      You came into my life as a frind<br>
+      but you become my life 🌸<br><br>
+
+      i'll always remamber our first meating💖<br><br>
+
+      This rose is yours — today and always 🌹
+    </div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    function reveal() {
+      document.getElementById("msg").style.display = "block";
+      document.getElementById("music").play();
+
+      for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("span");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.getElementById("hearts").appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+      }
+    }
+  </script>
+
+</body>
+</html>
